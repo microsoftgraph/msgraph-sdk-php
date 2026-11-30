@@ -17,6 +17,7 @@ use Microsoft\Graph\Generated\Users\Item\MailFolders\Item\ChildFolders\Item\Mess
 use Microsoft\Graph\Generated\Users\Item\MailFolders\Item\ChildFolders\Item\Messages\Item\PermanentDelete\PermanentDeleteRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\MailFolders\Item\ChildFolders\Item\Messages\Item\Reply\ReplyRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\MailFolders\Item\ChildFolders\Item\Messages\Item\ReplyAll\ReplyAllRequestBuilder;
+use Microsoft\Graph\Generated\Users\Item\MailFolders\Item\ChildFolders\Item\Messages\Item\ReportMessage\ReportMessageRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\MailFolders\Item\ChildFolders\Item\Messages\Item\Send\SendRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\MailFolders\Item\ChildFolders\Item\Messages\Item\Value\ContentRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
@@ -111,6 +112,13 @@ class MessageItemRequestBuilder extends BaseRequestBuilder
     */
     public function replyAll(): ReplyAllRequestBuilder {
         return new ReplyAllRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to call the reportMessage method.
+    */
+    public function reportMessage(): ReportMessageRequestBuilder {
+        return new ReportMessageRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

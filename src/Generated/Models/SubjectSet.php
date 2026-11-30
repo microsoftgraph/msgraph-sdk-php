@@ -2,8 +2,13 @@
 
 namespace Microsoft\Graph\Generated\Models;
 
+use Microsoft\Graph\Generated\Models\IdentityGovernance\AllExcludingAgentBuilderPlatformsSubjectSet;
+use Microsoft\Graph\Generated\Models\IdentityGovernance\AllExcludingGroupsSubjectSet;
+use Microsoft\Graph\Generated\Models\IdentityGovernance\AllExcludingSpecificObjectsSubjectSet;
 use Microsoft\Graph\Generated\Models\IdentityGovernance\GroupBasedSubjectSet;
 use Microsoft\Graph\Generated\Models\IdentityGovernance\RuleBasedSubjectSet;
+use Microsoft\Graph\Generated\Models\IdentityGovernance\SelectedAgentBuilderPlatformsSubjectSet;
+use Microsoft\Graph\Generated\Models\IdentityGovernance\SelectedObjectsSubjectSet;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -41,8 +46,13 @@ class SubjectSet implements AdditionalDataHolder, BackedModel, Parsable
                 case '#microsoft.graph.connectedOrganizationMembers': return new ConnectedOrganizationMembers();
                 case '#microsoft.graph.externalSponsors': return new ExternalSponsors();
                 case '#microsoft.graph.groupMembers': return new GroupMembers();
+                case '#microsoft.graph.identityGovernance.allExcludingAgentBuilderPlatformsSubjectSet': return new AllExcludingAgentBuilderPlatformsSubjectSet();
+                case '#microsoft.graph.identityGovernance.allExcludingGroupsSubjectSet': return new AllExcludingGroupsSubjectSet();
+                case '#microsoft.graph.identityGovernance.allExcludingSpecificObjectsSubjectSet': return new AllExcludingSpecificObjectsSubjectSet();
                 case '#microsoft.graph.identityGovernance.groupBasedSubjectSet': return new GroupBasedSubjectSet();
                 case '#microsoft.graph.identityGovernance.ruleBasedSubjectSet': return new RuleBasedSubjectSet();
+                case '#microsoft.graph.identityGovernance.selectedAgentBuilderPlatformsSubjectSet': return new SelectedAgentBuilderPlatformsSubjectSet();
+                case '#microsoft.graph.identityGovernance.selectedObjectsSubjectSet': return new SelectedObjectsSubjectSet();
                 case '#microsoft.graph.internalSponsors': return new InternalSponsors();
                 case '#microsoft.graph.requestorManager': return new RequestorManager();
                 case '#microsoft.graph.singleServicePrincipal': return new SingleServicePrincipal();

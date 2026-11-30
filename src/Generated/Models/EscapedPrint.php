@@ -81,6 +81,7 @@ class EscapedPrint implements AdditionalDataHolder, BackedModel, Parsable
             '@odata.type' => fn(ParseNode $n) => $o->setOdataType($n->getStringValue()),
             'operations' => fn(ParseNode $n) => $o->setOperations($n->getCollectionOfObjectValues([PrintOperation::class, 'createFromDiscriminatorValue'])),
             'printers' => fn(ParseNode $n) => $o->setPrinters($n->getCollectionOfObjectValues([Printer::class, 'createFromDiscriminatorValue'])),
+            'pullPrintPrinters' => fn(ParseNode $n) => $o->setPullPrintPrinters($n->getCollectionOfObjectValues([PullPrintPrinter::class, 'createFromDiscriminatorValue'])),
             'services' => fn(ParseNode $n) => $o->setServices($n->getCollectionOfObjectValues([PrintService::class, 'createFromDiscriminatorValue'])),
             'settings' => fn(ParseNode $n) => $o->setSettings($n->getObjectValue([PrintSettings::class, 'createFromDiscriminatorValue'])),
             'shares' => fn(ParseNode $n) => $o->setShares($n->getCollectionOfObjectValues([PrinterShare::class, 'createFromDiscriminatorValue'])),
@@ -126,6 +127,20 @@ class EscapedPrint implements AdditionalDataHolder, BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'printers'");
+    }
+
+    /**
+     * Gets the pullPrintPrinters property value. The list of pull print printers registered in the tenant.
+     * @return array<PullPrintPrinter>|null
+    */
+    public function getPullPrintPrinters(): ?array {
+        $val = $this->getBackingStore()->get('pullPrintPrinters');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, PullPrintPrinter::class);
+            /** @var array<PullPrintPrinter>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'pullPrintPrinters'");
     }
 
     /**
@@ -191,6 +206,7 @@ class EscapedPrint implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeStringValue('@odata.type', $this->getOdataType());
         $writer->writeCollectionOfObjectValues('operations', $this->getOperations());
         $writer->writeCollectionOfObjectValues('printers', $this->getPrinters());
+        $writer->writeCollectionOfObjectValues('pullPrintPrinters', $this->getPullPrintPrinters());
         $writer->writeCollectionOfObjectValues('services', $this->getServices());
         $writer->writeObjectValue('settings', $this->getSettings());
         $writer->writeCollectionOfObjectValues('shares', $this->getShares());
@@ -244,6 +260,14 @@ class EscapedPrint implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setPrinters(?array $value): void {
         $this->getBackingStore()->set('printers', $value);
+    }
+
+    /**
+     * Sets the pullPrintPrinters property value. The list of pull print printers registered in the tenant.
+     * @param array<PullPrintPrinter>|null $value Value to set for the pullPrintPrinters property.
+    */
+    public function setPullPrintPrinters(?array $value): void {
+        $this->getBackingStore()->set('pullPrintPrinters', $value);
     }
 
     /**

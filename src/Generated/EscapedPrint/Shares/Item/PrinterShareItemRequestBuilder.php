@@ -8,6 +8,7 @@ use Microsoft\Graph\Generated\EscapedPrint\Shares\Item\AllowedGroups\AllowedGrou
 use Microsoft\Graph\Generated\EscapedPrint\Shares\Item\AllowedUsers\AllowedUsersRequestBuilder;
 use Microsoft\Graph\Generated\EscapedPrint\Shares\Item\Jobs\JobsRequestBuilder;
 use Microsoft\Graph\Generated\EscapedPrint\Shares\Item\Printer\PrinterRequestBuilder;
+use Microsoft\Graph\Generated\EscapedPrint\Shares\Item\PullPrintPrinter\PullPrintPrinterRequestBuilder;
 use Microsoft\Graph\Generated\Models\ODataErrors\ODataError;
 use Microsoft\Graph\Generated\Models\PrinterShare;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
@@ -46,6 +47,13 @@ class PrinterShareItemRequestBuilder extends BaseRequestBuilder
     */
     public function printer(): PrinterRequestBuilder {
         return new PrinterRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the pullPrintPrinter property of the microsoft.graph.printerShare entity.
+    */
+    public function pullPrintPrinter(): PullPrintPrinterRequestBuilder {
+        return new PullPrintPrinterRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

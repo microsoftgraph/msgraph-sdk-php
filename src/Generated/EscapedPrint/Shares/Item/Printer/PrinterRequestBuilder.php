@@ -31,7 +31,7 @@ class PrinterRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The printer that this printer share is related to.
+     * The printer associated with this printer share.
      * @param PrinterRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<Printer|null>
      * @throws Exception
@@ -45,7 +45,7 @@ class PrinterRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The printer that this printer share is related to.
+     * The printer associated with this printer share.
      * @param PrinterRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
