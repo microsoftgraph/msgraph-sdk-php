@@ -6,6 +6,8 @@ use Exception;
 use Http\Promise\Promise;
 use Microsoft\Graph\Generated\EscapedPrint\Shares\Item\Jobs\Count\CountRequestBuilder;
 use Microsoft\Graph\Generated\EscapedPrint\Shares\Item\Jobs\Item\PrintJobItemRequestBuilder;
+use Microsoft\Graph\Generated\EscapedPrint\Shares\Item\Jobs\Release\ReleaseRequestBuilder;
+use Microsoft\Graph\Generated\EscapedPrint\Shares\Item\Jobs\ReleaseWait\ReleaseWaitRequestBuilder;
 use Microsoft\Graph\Generated\Models\ODataErrors\ODataError;
 use Microsoft\Graph\Generated\Models\PrintJob;
 use Microsoft\Graph\Generated\Models\PrintJobCollectionResponse;
@@ -24,6 +26,20 @@ class JobsRequestBuilder extends BaseRequestBuilder
     */
     public function count(): CountRequestBuilder {
         return new CountRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to call the release method.
+    */
+    public function release(): ReleaseRequestBuilder {
+        return new ReleaseRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to call the releaseWait method.
+    */
+    public function releaseWait(): ReleaseWaitRequestBuilder {
+        return new ReleaseWaitRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

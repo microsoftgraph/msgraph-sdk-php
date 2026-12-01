@@ -31,7 +31,7 @@ class ComputeRightsAndInheritanceRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Computes the rights and inheritance for sensitivity labels based on the input content and labels.
+     * Computes the rights and inheritance for sensitivity labels based on the input content and labels. Before calling this API, ensure that your organization meets the following requirements:
      * @param ComputeRightsAndInheritancePostRequestBody $body The request body
      * @param ComputeRightsAndInheritanceRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ComputeRightsAndInheritanceResult|null>
@@ -47,7 +47,7 @@ class ComputeRightsAndInheritanceRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Computes the rights and inheritance for sensitivity labels based on the input content and labels.
+     * Computes the rights and inheritance for sensitivity labels based on the input content and labels. Before calling this API, ensure that your organization meets the following requirements:
      * @param ComputeRightsAndInheritancePostRequestBody $body The request body
      * @param ComputeRightsAndInheritanceRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
