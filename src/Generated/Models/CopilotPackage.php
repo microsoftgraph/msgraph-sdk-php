@@ -159,6 +159,7 @@ class CopilotPackage extends Entity implements Parsable
             'manifestId' => fn(ParseNode $n) => $o->setManifestId($n->getStringValue()),
             'manifestVersion' => fn(ParseNode $n) => $o->setManifestVersion($n->getStringValue()),
             'ownerId' => fn(ParseNode $n) => $o->setOwnerId($n->getStringValue()),
+            'owners' => fn(ParseNode $n) => $o->setOwners($n->getCollectionOfObjectValues([PackageAccessEntity::class, 'createFromDiscriminatorValue'])),
             'platform' => fn(ParseNode $n) => $o->setPlatform($n->getStringValue()),
             'publisher' => fn(ParseNode $n) => $o->setPublisher($n->getStringValue()),
             'requestStatus' => fn(ParseNode $n) => $o->setRequestStatus($n->getEnumValue(CopilotPackageRequestStatus::class)),
@@ -236,6 +237,20 @@ class CopilotPackage extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'ownerId'");
+    }
+
+    /**
+     * Gets the owners property value. The owners property
+     * @return array<PackageAccessEntity>|null
+    */
+    public function getOwners(): ?array {
+        $val = $this->getBackingStore()->get('owners');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, PackageAccessEntity::class);
+            /** @var array<PackageAccessEntity>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'owners'");
     }
 
     /**
@@ -367,6 +382,7 @@ class CopilotPackage extends Entity implements Parsable
         $writer->writeStringValue('manifestId', $this->getManifestId());
         $writer->writeStringValue('manifestVersion', $this->getManifestVersion());
         $writer->writeStringValue('ownerId', $this->getOwnerId());
+        $writer->writeCollectionOfObjectValues('owners', $this->getOwners());
         $writer->writeStringValue('platform', $this->getPlatform());
         $writer->writeStringValue('publisher', $this->getPublisher());
         $writer->writeEnumValue('requestStatus', $this->getRequestStatus());
@@ -480,6 +496,14 @@ class CopilotPackage extends Entity implements Parsable
     */
     public function setOwnerId(?string $value): void {
         $this->getBackingStore()->set('ownerId', $value);
+    }
+
+    /**
+     * Sets the owners property value. The owners property
+     * @param array<PackageAccessEntity>|null $value Value to set for the owners property.
+    */
+    public function setOwners(?array $value): void {
+        $this->getBackingStore()->set('owners', $value);
     }
 
     /**

@@ -31,7 +31,7 @@ class RightsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
      * @param RightsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<UsageRightsIncluded|null>
      * @throws Exception
@@ -46,7 +46,7 @@ class RightsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
      * @param RightsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
