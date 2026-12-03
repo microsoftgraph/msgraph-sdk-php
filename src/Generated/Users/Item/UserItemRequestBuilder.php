@@ -49,6 +49,7 @@ use Microsoft\Graph\Generated\Users\Item\InferenceClassification\InferenceClassi
 use Microsoft\Graph\Generated\Users\Item\Insights\InsightsRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\JoinedTeams\JoinedTeamsRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\LicenseDetails\LicenseDetailsRequestBuilder;
+use Microsoft\Graph\Generated\Users\Item\Lifecycle\LifecycleRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\MailboxSettings\MailboxSettingsRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\MailFolders\MailFoldersRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\ManagedAppRegistrations\ManagedAppRegistrationsRequestBuilder;
@@ -56,6 +57,9 @@ use Microsoft\Graph\Generated\Users\Item\ManagedDevices\ManagedDevicesRequestBui
 use Microsoft\Graph\Generated\Users\Item\Manager\ManagerRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\MemberOf\MemberOfRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\Messages\MessagesRequestBuilder;
+use Microsoft\Graph\Generated\Users\Item\MicrosoftGraphIdentityGovernanceAddSelfAsSponsor\MicrosoftGraphIdentityGovernanceAddSelfAsSponsorRequestBuilder;
+use Microsoft\Graph\Generated\Users\Item\MicrosoftGraphIdentityGovernanceAttest\MicrosoftGraphIdentityGovernanceAttestRequestBuilder;
+use Microsoft\Graph\Generated\Users\Item\MicrosoftGraphIdentityGovernanceRemoveSelfAsSponsor\MicrosoftGraphIdentityGovernanceRemoveSelfAsSponsorRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\Notes\NotesRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\Oauth2PermissionGrants\Oauth2PermissionGrantsRequestBuilder;
 use Microsoft\Graph\Generated\Users\Item\Onenote\OnenoteRequestBuilder;
@@ -394,6 +398,13 @@ class UserItemRequestBuilder extends BaseRequestBuilder
     }
     
     /**
+     * Provides operations to manage the lifecycle property of the microsoft.graph.user entity.
+    */
+    public function lifecycle(): LifecycleRequestBuilder {
+        return new LifecycleRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
      * The mailboxSettings property
     */
     public function mailboxSettings(): MailboxSettingsRequestBuilder {
@@ -440,6 +451,27 @@ class UserItemRequestBuilder extends BaseRequestBuilder
     */
     public function messages(): MessagesRequestBuilder {
         return new MessagesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to call the addSelfAsSponsor method.
+    */
+    public function microsoftGraphIdentityGovernanceAddSelfAsSponsor(): MicrosoftGraphIdentityGovernanceAddSelfAsSponsorRequestBuilder {
+        return new MicrosoftGraphIdentityGovernanceAddSelfAsSponsorRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to call the attest method.
+    */
+    public function microsoftGraphIdentityGovernanceAttest(): MicrosoftGraphIdentityGovernanceAttestRequestBuilder {
+        return new MicrosoftGraphIdentityGovernanceAttestRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to call the removeSelfAsSponsor method.
+    */
+    public function microsoftGraphIdentityGovernanceRemoveSelfAsSponsor(): MicrosoftGraphIdentityGovernanceRemoveSelfAsSponsorRequestBuilder {
+        return new MicrosoftGraphIdentityGovernanceRemoveSelfAsSponsorRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

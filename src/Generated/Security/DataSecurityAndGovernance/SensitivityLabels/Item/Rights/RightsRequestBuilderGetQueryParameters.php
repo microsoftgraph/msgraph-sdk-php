@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Generated\Security\DataSecurityAndGovernance\Sensitivi
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+ * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
 */
 class RightsRequestBuilderGetQueryParameters 
 {

@@ -63,7 +63,20 @@ class AuthenticationMethod extends Entity implements Parsable
         $o = $this;
         return array_merge(parent::getFieldDeserializers(), [
             'createdDateTime' => fn(ParseNode $n) => $o->setCreatedDateTime($n->getDateTimeValue()),
+            'lastUsedDateTime' => fn(ParseNode $n) => $o->setLastUsedDateTime($n->getDateTimeValue()),
         ]);
+    }
+
+    /**
+     * Gets the lastUsedDateTime property value. The date and time of the authentication method's latest successful use, when usage data is available. Read-only. Nullable. The timestamp uses ISO 8601 format and is always in UTC. For example, 2026-10-28T15:30:00Z.
+     * @return DateTime|null
+    */
+    public function getLastUsedDateTime(): ?DateTime {
+        $val = $this->getBackingStore()->get('lastUsedDateTime');
+        if (is_null($val) || $val instanceof DateTime) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'lastUsedDateTime'");
     }
 
     /**
@@ -73,6 +86,7 @@ class AuthenticationMethod extends Entity implements Parsable
     public function serialize(SerializationWriter $writer): void {
         parent::serialize($writer);
         $writer->writeDateTimeValue('createdDateTime', $this->getCreatedDateTime());
+        $writer->writeDateTimeValue('lastUsedDateTime', $this->getLastUsedDateTime());
     }
 
     /**
@@ -81,6 +95,14 @@ class AuthenticationMethod extends Entity implements Parsable
     */
     public function setCreatedDateTime(?DateTime $value): void {
         $this->getBackingStore()->set('createdDateTime', $value);
+    }
+
+    /**
+     * Sets the lastUsedDateTime property value. The date and time of the authentication method's latest successful use, when usage data is available. Read-only. Nullable. The timestamp uses ISO 8601 format and is always in UTC. For example, 2026-10-28T15:30:00Z.
+     * @param DateTime|null $value Value to set for the lastUsedDateTime property.
+    */
+    public function setLastUsedDateTime(?DateTime $value): void {
+        $this->getBackingStore()->set('lastUsedDateTime', $value);
     }
 
 }

@@ -6,6 +6,7 @@ use Exception;
 use Http\Promise\Promise;
 use Microsoft\Graph\Generated\EscapedPrint\Printers\Item\Connectors\ConnectorsRequestBuilder;
 use Microsoft\Graph\Generated\EscapedPrint\Printers\Item\Jobs\JobsRequestBuilder;
+use Microsoft\Graph\Generated\EscapedPrint\Printers\Item\PullPrintPrinters\PullPrintPrintersRequestBuilder;
 use Microsoft\Graph\Generated\EscapedPrint\Printers\Item\RestoreFactoryDefaults\RestoreFactoryDefaultsRequestBuilder;
 use Microsoft\Graph\Generated\EscapedPrint\Printers\Item\Shares\SharesRequestBuilder;
 use Microsoft\Graph\Generated\EscapedPrint\Printers\Item\TaskTriggers\TaskTriggersRequestBuilder;
@@ -33,6 +34,13 @@ class PrinterItemRequestBuilder extends BaseRequestBuilder
     */
     public function jobs(): JobsRequestBuilder {
         return new JobsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the pullPrintPrinters property of the microsoft.graph.printer entity.
+    */
+    public function pullPrintPrinters(): PullPrintPrintersRequestBuilder {
+        return new PullPrintPrintersRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

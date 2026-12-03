@@ -58,6 +58,18 @@ class GranularRestoreArtifactBase extends Entity implements Parsable
     }
 
     /**
+     * Gets the destinationType property value. The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location.
+     * @return DestinationType|null
+    */
+    public function getDestinationType(): ?DestinationType {
+        $val = $this->getBackingStore()->get('destinationType');
+        if (is_null($val) || $val instanceof DestinationType) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'destinationType'");
+    }
+
+    /**
      * Gets the error property value. Contains error details if the restoration fails or completes with an error.
      * @return PublicError|null
     */
@@ -78,6 +90,7 @@ class GranularRestoreArtifactBase extends Entity implements Parsable
         return array_merge(parent::getFieldDeserializers(), [
             'browseSessionId' => fn(ParseNode $n) => $o->setBrowseSessionId($n->getStringValue()),
             'completionDateTime' => fn(ParseNode $n) => $o->setCompletionDateTime($n->getDateTimeValue()),
+            'destinationType' => fn(ParseNode $n) => $o->setDestinationType($n->getEnumValue(DestinationType::class)),
             'error' => fn(ParseNode $n) => $o->setError($n->getObjectValue([PublicError::class, 'createFromDiscriminatorValue'])),
             'restoredItemKey' => fn(ParseNode $n) => $o->setRestoredItemKey($n->getStringValue()),
             'restoredItemPath' => fn(ParseNode $n) => $o->setRestoredItemPath($n->getStringValue()),
@@ -181,6 +194,7 @@ class GranularRestoreArtifactBase extends Entity implements Parsable
         parent::serialize($writer);
         $writer->writeStringValue('browseSessionId', $this->getBrowseSessionId());
         $writer->writeDateTimeValue('completionDateTime', $this->getCompletionDateTime());
+        $writer->writeEnumValue('destinationType', $this->getDestinationType());
         $writer->writeObjectValue('error', $this->getError());
         $writer->writeStringValue('restoredItemKey', $this->getRestoredItemKey());
         $writer->writeStringValue('restoredItemPath', $this->getRestoredItemPath());
@@ -205,6 +219,14 @@ class GranularRestoreArtifactBase extends Entity implements Parsable
     */
     public function setCompletionDateTime(?DateTime $value): void {
         $this->getBackingStore()->set('completionDateTime', $value);
+    }
+
+    /**
+     * Sets the destinationType property value. The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location.
+     * @param DestinationType|null $value Value to set for the destinationType property.
+    */
+    public function setDestinationType(?DestinationType $value): void {
+        $this->getBackingStore()->set('destinationType', $value);
     }
 
     /**

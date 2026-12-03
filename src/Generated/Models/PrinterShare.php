@@ -90,13 +90,27 @@ class PrinterShare extends PrinterBase implements Parsable
             'allowedGroups' => fn(ParseNode $n) => $o->setAllowedGroups($n->getCollectionOfObjectValues([Group::class, 'createFromDiscriminatorValue'])),
             'allowedUsers' => fn(ParseNode $n) => $o->setAllowedUsers($n->getCollectionOfObjectValues([User::class, 'createFromDiscriminatorValue'])),
             'createdDateTime' => fn(ParseNode $n) => $o->setCreatedDateTime($n->getDateTimeValue()),
+            'holdJobsForSecureRelease' => fn(ParseNode $n) => $o->setHoldJobsForSecureRelease($n->getBooleanValue()),
             'printer' => fn(ParseNode $n) => $o->setPrinter($n->getObjectValue([Printer::class, 'createFromDiscriminatorValue'])),
+            'pullPrintPrinter' => fn(ParseNode $n) => $o->setPullPrintPrinter($n->getObjectValue([PullPrintPrinter::class, 'createFromDiscriminatorValue'])),
             'viewPoint' => fn(ParseNode $n) => $o->setViewPoint($n->getObjectValue([PrinterShareViewpoint::class, 'createFromDiscriminatorValue'])),
         ]);
     }
 
     /**
-     * Gets the printer property value. The printer that this printer share is related to.
+     * Gets the holdJobsForSecureRelease property value. Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer.
+     * @return bool|null
+    */
+    public function getHoldJobsForSecureRelease(): ?bool {
+        $val = $this->getBackingStore()->get('holdJobsForSecureRelease');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'holdJobsForSecureRelease'");
+    }
+
+    /**
+     * Gets the printer property value. The printer associated with this printer share.
      * @return Printer|null
     */
     public function getPrinter(): ?Printer {
@@ -105,6 +119,18 @@ class PrinterShare extends PrinterBase implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'printer'");
+    }
+
+    /**
+     * Gets the pullPrintPrinter property value. The pull print printer that is associated with this printer share.
+     * @return PullPrintPrinter|null
+    */
+    public function getPullPrintPrinter(): ?PullPrintPrinter {
+        $val = $this->getBackingStore()->get('pullPrintPrinter');
+        if (is_null($val) || $val instanceof PullPrintPrinter) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'pullPrintPrinter'");
     }
 
     /**
@@ -129,7 +155,9 @@ class PrinterShare extends PrinterBase implements Parsable
         $writer->writeCollectionOfObjectValues('allowedGroups', $this->getAllowedGroups());
         $writer->writeCollectionOfObjectValues('allowedUsers', $this->getAllowedUsers());
         $writer->writeDateTimeValue('createdDateTime', $this->getCreatedDateTime());
+        $writer->writeBooleanValue('holdJobsForSecureRelease', $this->getHoldJobsForSecureRelease());
         $writer->writeObjectValue('printer', $this->getPrinter());
+        $writer->writeObjectValue('pullPrintPrinter', $this->getPullPrintPrinter());
         $writer->writeObjectValue('viewPoint', $this->getViewPoint());
     }
 
@@ -166,11 +194,27 @@ class PrinterShare extends PrinterBase implements Parsable
     }
 
     /**
-     * Sets the printer property value. The printer that this printer share is related to.
+     * Sets the holdJobsForSecureRelease property value. Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer.
+     * @param bool|null $value Value to set for the holdJobsForSecureRelease property.
+    */
+    public function setHoldJobsForSecureRelease(?bool $value): void {
+        $this->getBackingStore()->set('holdJobsForSecureRelease', $value);
+    }
+
+    /**
+     * Sets the printer property value. The printer associated with this printer share.
      * @param Printer|null $value Value to set for the printer property.
     */
     public function setPrinter(?Printer $value): void {
         $this->getBackingStore()->set('printer', $value);
+    }
+
+    /**
+     * Sets the pullPrintPrinter property value. The pull print printer that is associated with this printer share.
+     * @param PullPrintPrinter|null $value Value to set for the pullPrintPrinter property.
+    */
+    public function setPullPrintPrinter(?PullPrintPrinter $value): void {
+        $this->getBackingStore()->set('pullPrintPrinter', $value);
     }
 
     /**
