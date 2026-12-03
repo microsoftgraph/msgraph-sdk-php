@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.12.0](https://github.com/microsoftgraph/msgraph-sdk-php/compare/v3.11.0...v3.12.0) (2026-12-03)
+
+
+### Features
+
+* **generation:** update request builders and models ([d4b951b](https://github.com/microsoftgraph/msgraph-sdk-php/commit/d4b951b0b69abe500d613b4ad846edd347ea6ccb))
+
 ## [3.11.0](https://github.com/microsoftgraph/msgraph-sdk-php/compare/v3.10.0...v3.11.0) (2026-11-20)
 
 
