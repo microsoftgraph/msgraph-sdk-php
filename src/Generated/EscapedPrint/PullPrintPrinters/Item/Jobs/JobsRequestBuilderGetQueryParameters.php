@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Generated\EscapedPrint\PullPrintPrinters\Item\Jobs;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * The list of jobs that are queued for printing by the printer/printerShare.
+ * Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
 */
 class JobsRequestBuilderGetQueryParameters 
 {
