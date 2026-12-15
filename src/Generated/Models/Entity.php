@@ -245,6 +245,7 @@ class Entity implements AdditionalDataHolder, BackedModel, Parsable
                 case '#microsoft.graph.agentIdentity': return new AgentIdentity();
                 case '#microsoft.graph.agentIdentityBlueprint': return new AgentIdentityBlueprint();
                 case '#microsoft.graph.agentIdentityBlueprintPrincipal': return new AgentIdentityBlueprintPrincipal();
+                case '#microsoft.graph.agentRegistration': return new AgentRegistration();
                 case '#microsoft.graph.agentUser': return new AgentUser();
                 case '#microsoft.graph.agreement': return new Agreement();
                 case '#microsoft.graph.agreementAcceptance': return new AgreementAcceptance();

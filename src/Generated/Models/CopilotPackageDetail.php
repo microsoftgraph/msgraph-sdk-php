@@ -15,6 +15,7 @@ class CopilotPackageDetail extends CopilotPackage implements Parsable
     */
     public function __construct() {
         parent::__construct();
+        $this->setOdataType('#microsoft.graph.copilotPackageDetail');
     }
 
     /**
@@ -161,7 +162,7 @@ class CopilotPackageDetail extends CopilotPackage implements Parsable
     }
 
     /**
-     * Gets the requestMetadata property value. Request metadata returned by an explicit opt-in package detail read. Null when not loaded.
+     * Gets the requestMetadata property value. Request metadata snapshot. Select exactly id and requestMetadata on a keyed package GET for metadata only, without Preview or acquisition. Authorization or load failures return an error, not a Preview fallback. Empty requests means metadata loaded with no matching requests. Other reads can return null when metadata is not loaded.
      * @return CopilotPackageRequestMetadata|null
     */
     public function getRequestMetadata(): ?CopilotPackageRequestMetadata {
@@ -307,7 +308,7 @@ class CopilotPackageDetail extends CopilotPackage implements Parsable
     }
 
     /**
-     * Sets the requestMetadata property value. Request metadata returned by an explicit opt-in package detail read. Null when not loaded.
+     * Sets the requestMetadata property value. Request metadata snapshot. Select exactly id and requestMetadata on a keyed package GET for metadata only, without Preview or acquisition. Authorization or load failures return an error, not a Preview fallback. Empty requests means metadata loaded with no matching requests. Other reads can return null when metadata is not loaded.
      * @param CopilotPackageRequestMetadata|null $value Value to set for the requestMetadata property.
     */
     public function setRequestMetadata(?CopilotPackageRequestMetadata $value): void {
