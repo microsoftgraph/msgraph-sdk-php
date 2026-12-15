@@ -339,6 +339,7 @@ class Group extends DirectoryObject implements Parsable
             'isSubscribedByMail' => fn(ParseNode $n) => $o->setIsSubscribedByMail($n->getBooleanValue()),
             'licenseProcessingState' => fn(ParseNode $n) => $o->setLicenseProcessingState($n->getObjectValue([LicenseProcessingState::class, 'createFromDiscriminatorValue'])),
             'mail' => fn(ParseNode $n) => $o->setMail($n->getStringValue()),
+            'mailboxId' => fn(ParseNode $n) => $o->setMailboxId($n->getStringValue()),
             'mailEnabled' => fn(ParseNode $n) => $o->setMailEnabled($n->getBooleanValue()),
             'mailNickname' => fn(ParseNode $n) => $o->setMailNickname($n->getStringValue()),
             'memberOf' => fn(ParseNode $n) => $o->setMemberOf($n->getCollectionOfObjectValues([DirectoryObject::class, 'createFromDiscriminatorValue'])),
@@ -569,6 +570,18 @@ class Group extends DirectoryObject implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'mail'");
+    }
+
+    /**
+     * Gets the mailboxId property value. The mailboxId property
+     * @return string|null
+    */
+    public function getMailboxId(): ?string {
+        $val = $this->getBackingStore()->get('mailboxId');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'mailboxId'");
     }
 
     /**
@@ -1196,6 +1209,7 @@ class Group extends DirectoryObject implements Parsable
         $writer->writeBooleanValue('isSubscribedByMail', $this->getIsSubscribedByMail());
         $writer->writeObjectValue('licenseProcessingState', $this->getLicenseProcessingState());
         $writer->writeStringValue('mail', $this->getMail());
+        $writer->writeStringValue('mailboxId', $this->getMailboxId());
         $writer->writeBooleanValue('mailEnabled', $this->getMailEnabled());
         $writer->writeStringValue('mailNickname', $this->getMailNickname());
         $writer->writeCollectionOfObjectValues('memberOf', $this->getMemberOf());
@@ -1506,6 +1520,14 @@ class Group extends DirectoryObject implements Parsable
     */
     public function setMail(?string $value): void {
         $this->getBackingStore()->set('mail', $value);
+    }
+
+    /**
+     * Sets the mailboxId property value. The mailboxId property
+     * @param string|null $value Value to set for the mailboxId property.
+    */
+    public function setMailboxId(?string $value): void {
+        $this->getBackingStore()->set('mailboxId', $value);
     }
 
     /**

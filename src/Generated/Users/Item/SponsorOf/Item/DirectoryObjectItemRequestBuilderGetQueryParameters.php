@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Generated\Users\Item\SponsorOf\Item;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+ * Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
 */
 class DirectoryObjectItemRequestBuilderGetQueryParameters 
 {

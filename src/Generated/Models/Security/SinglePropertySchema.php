@@ -69,7 +69,7 @@ class SinglePropertySchema implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Gets the name property value. The name of the property.
+     * Gets the name property value. The column name that appears as a property in a result row.
      * @return string|null
     */
     public function getName(): ?string {
@@ -93,7 +93,7 @@ class SinglePropertySchema implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Gets the type property value. The type of the property.
+     * Gets the type property value. The data type of the result column.
      * @return string|null
     */
     public function getType(): ?string {
@@ -132,7 +132,7 @@ class SinglePropertySchema implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Sets the name property value. The name of the property.
+     * Sets the name property value. The column name that appears as a property in a result row.
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {
@@ -148,7 +148,7 @@ class SinglePropertySchema implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
-     * Sets the type property value. The type of the property.
+     * Sets the type property value. The data type of the result column.
      * @param string|null $value Value to set for the type property.
     */
     public function setType(?string $value): void {

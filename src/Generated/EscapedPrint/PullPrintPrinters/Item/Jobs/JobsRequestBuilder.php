@@ -68,10 +68,11 @@ class JobsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The list of jobs that are queued for printing by the printer/printerShare.
+     * Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
      * @param JobsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<PrintJobCollectionResponse|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/pullprintprinter-list-jobs?view=graph-rest-1.0 Find more info here
     */
     public function get(?JobsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -97,7 +98,7 @@ class JobsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The list of jobs that are queued for printing by the printer/printerShare.
+     * Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
      * @param JobsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

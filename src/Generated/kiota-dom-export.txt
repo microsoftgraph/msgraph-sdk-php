@@ -133169,6 +133169,27 @@ Microsoft\Graph\Generated.invitations.invitedUserSponsors.item.DirectoryObjectIt
 Microsoft\Graph\Generated.invitations.invitedUserSponsors.item.DirectoryObjectItemRequestBuilderGetRequestConfiguration::|public|constructor(headers?:array; options?:array; queryParameters?:DirectoryObjectItemRequestBuilderGetQueryParameters):void
 Microsoft\Graph\Generated.invitations.invitedUserSponsors.item.DirectoryObjectItemRequestBuilderGetRequestConfiguration::|public|queryParameters:DirectoryObjectItemRequestBuilderGetQueryParameters
 Microsoft\Graph\Generated.invitations.invitedUserSponsors.item.DirectoryObjectItemRequestBuilderGetRequestConfiguration::|static|public|createQueryParameters(expand?:array; select?:array):DirectoryObjectItemRequestBuilderGetQueryParameters
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|constructor():void
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|getAdditionalData():array
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|getBackingStore():BackingStore
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|GetFieldDeserializers():array
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|getOdataType():string
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|getReferenceId():string
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|getType():A2aAuthorizationType
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|Serialize(writer:ISerializationWriter):void
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|setAdditionalData(value?:array):void
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|setBackingStore(value:BackingStore):void
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|setOdataType(value?:string):void
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|setReferenceId(value?:string):void
+Microsoft\Graph\Generated.models.a2aAuthorization::|public|setType(value?:A2aAuthorizationType):void
+Microsoft\Graph\Generated.models.a2aAuthorization::|static|public|CreateFromDiscriminatorValue(parseNode:ParseNode):A2aAuthorization
+Microsoft\Graph\Generated.models.a2aAuthorizationType::0000-none
+Microsoft\Graph\Generated.models.a2aAuthorizationType::0001-oAuthPluginVault
+Microsoft\Graph\Generated.models.a2aAuthorizationType::0002-apiKeyPluginVault
+Microsoft\Graph\Generated.models.a2aAuthorizationType::0003-dynamicClientRegistration
+Microsoft\Graph\Generated.models.a2aAuthorizationType::0004-connectionVault
+Microsoft\Graph\Generated.models.a2aAuthorizationType::0005-unknownFutureValue
+Microsoft\Graph\Generated.models.a2aAuthorization~~>AdditionalDataHolder; BackedModel; Parsable
 Microsoft\Graph\Generated.models.aadUserConversationMember-->ConversationMember
 Microsoft\Graph\Generated.models.aadUserConversationMember::|public|constructor():void
 Microsoft\Graph\Generated.models.aadUserConversationMember::|public|getEmail():string
@@ -135004,6 +135025,38 @@ Microsoft\Graph\Generated.models.agentIdentityBlueprintPrincipal::|public|setLif
 Microsoft\Graph\Generated.models.agentIdentityBlueprintPrincipal::|public|setManagerApplications(value?:array):void
 Microsoft\Graph\Generated.models.agentIdentityBlueprintPrincipal::|public|setSponsors(value?:array):void
 Microsoft\Graph\Generated.models.agentIdentityBlueprintPrincipal::|static|public|CreateFromDiscriminatorValue(parseNode:ParseNode):AgentIdentityBlueprintPrincipal
+Microsoft\Graph\Generated.models.agentRegistration-->Entity
+Microsoft\Graph\Generated.models.agentRegistration::|public|constructor():void
+Microsoft\Graph\Generated.models.agentRegistration::|public|getA2aAuthorization():A2aAuthorization
+Microsoft\Graph\Generated.models.agentRegistration::|public|getAgentIdentityBlueprintId():string
+Microsoft\Graph\Generated.models.agentRegistration::|public|getAgentIdentityId():string
+Microsoft\Graph\Generated.models.agentRegistration::|public|getCreatedBy():string
+Microsoft\Graph\Generated.models.agentRegistration::|public|getDescription():string
+Microsoft\Graph\Generated.models.agentRegistration::|public|getDisplayName():string
+Microsoft\Graph\Generated.models.agentRegistration::|public|GetFieldDeserializers():array
+Microsoft\Graph\Generated.models.agentRegistration::|public|getLastPublishedBy():string
+Microsoft\Graph\Generated.models.agentRegistration::|public|getManagedByAppId():string
+Microsoft\Graph\Generated.models.agentRegistration::|public|getOriginatingStore():string
+Microsoft\Graph\Generated.models.agentRegistration::|public|getOwnerIds():array
+Microsoft\Graph\Generated.models.agentRegistration::|public|getSourceAgentId():string
+Microsoft\Graph\Generated.models.agentRegistration::|public|getSourceCreatedDateTime():DateTime
+Microsoft\Graph\Generated.models.agentRegistration::|public|getSourceLastModifiedDateTime():DateTime
+Microsoft\Graph\Generated.models.agentRegistration::|public|OdataType:string
+Microsoft\Graph\Generated.models.agentRegistration::|public|Serialize(writer:ISerializationWriter):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setA2aAuthorization(value?:A2aAuthorization):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setAgentIdentityBlueprintId(value?:string):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setAgentIdentityId(value?:string):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setCreatedBy(value?:string):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setDescription(value?:string):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setDisplayName(value?:string):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setLastPublishedBy(value?:string):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setManagedByAppId(value?:string):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setOriginatingStore(value?:string):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setOwnerIds(value?:array):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setSourceAgentId(value?:string):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setSourceCreatedDateTime(value?:DateTime):void
+Microsoft\Graph\Generated.models.agentRegistration::|public|setSourceLastModifiedDateTime(value?:DateTime):void
+Microsoft\Graph\Generated.models.agentRegistration::|static|public|CreateFromDiscriminatorValue(parseNode:ParseNode):AgentRegistration
 Microsoft\Graph\Generated.models.agentUser-->User
 Microsoft\Graph\Generated.models.agentUser::|public|constructor():void
 Microsoft\Graph\Generated.models.agentUser::|public|GetFieldDeserializers():array
@@ -142007,6 +142060,7 @@ Microsoft\Graph\Generated.models.channelMembershipType::0000-standard
 Microsoft\Graph\Generated.models.channelMembershipType::0001-private
 Microsoft\Graph\Generated.models.channelMembershipType::0002-unknownFutureValue
 Microsoft\Graph\Generated.models.channelMembershipType::0003-shared
+Microsoft\Graph\Generated.models.channelMembershipType::0004-unTyped
 Microsoft\Graph\Generated.models.channelMembersNotificationRecipient-->TeamworkNotificationRecipient
 Microsoft\Graph\Generated.models.channelMembersNotificationRecipient::|public|constructor():void
 Microsoft\Graph\Generated.models.channelMembersNotificationRecipient::|public|getChannelId():string
@@ -145224,6 +145278,7 @@ Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|getBackingSt
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|GetFieldDeserializers():array
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|getIdentifier():string
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|getOdataType():string
+Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|getPackageVersion():string
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|getRequestedBy():EmailAddress
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|getRequestedDateTime():DateTime
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|Serialize(writer:ISerializationWriter):void
@@ -145232,6 +145287,7 @@ Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|setAssignees
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|setBackingStore(value:BackingStore):void
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|setIdentifier(value?:string):void
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|setOdataType(value?:string):void
+Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|setPackageVersion(value?:string):void
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|setRequestedBy(value?:EmailAddress):void
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|public|setRequestedDateTime(value?:DateTime):void
 Microsoft\Graph\Generated.models.copilotPackageRequestInfo::|static|public|CreateFromDiscriminatorValue(parseNode:ParseNode):CopilotPackageRequestInfo
@@ -153868,6 +153924,7 @@ Microsoft\Graph\Generated.models.group::|public|getIsManagementRestricted():bool
 Microsoft\Graph\Generated.models.group::|public|getIsSubscribedByMail():bool
 Microsoft\Graph\Generated.models.group::|public|getLicenseProcessingState():LicenseProcessingState
 Microsoft\Graph\Generated.models.group::|public|getMail():string
+Microsoft\Graph\Generated.models.group::|public|getMailboxId():string
 Microsoft\Graph\Generated.models.group::|public|getMailEnabled():bool
 Microsoft\Graph\Generated.models.group::|public|getMailNickname():string
 Microsoft\Graph\Generated.models.group::|public|getMemberOf():array
@@ -153949,6 +154006,7 @@ Microsoft\Graph\Generated.models.group::|public|setIsManagementRestricted(value?
 Microsoft\Graph\Generated.models.group::|public|setIsSubscribedByMail(value?:bool):void
 Microsoft\Graph\Generated.models.group::|public|setLicenseProcessingState(value?:LicenseProcessingState):void
 Microsoft\Graph\Generated.models.group::|public|setMail(value?:string):void
+Microsoft\Graph\Generated.models.group::|public|setMailboxId(value?:string):void
 Microsoft\Graph\Generated.models.group::|public|setMailEnabled(value?:bool):void
 Microsoft\Graph\Generated.models.group::|public|setMailNickname(value?:string):void
 Microsoft\Graph\Generated.models.group::|public|setMemberOf(value?:array):void
@@ -232705,6 +232763,7 @@ Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.bro
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|getBrowseResourceType():BrowsableResourceType
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|GetFieldDeserializers():array
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|getFilter():string
+Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|getOptimizedBrowse():bool
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|getOrderBy():BrowseQueryOrder
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|Serialize(writer:ISerializationWriter):void
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|setAdditionalData(value?:array):void
@@ -232712,6 +232771,7 @@ Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.bro
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|setBrowseLocationItemKey(value?:string):void
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|setBrowseResourceType(value?:BrowsableResourceType):void
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|setFilter(value?:string):void
+Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|setOptimizedBrowse(value?:bool):void
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|public|setOrderBy(value?:BrowseQueryOrder):void
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody::|static|public|CreateFromDiscriminatorValue(parseNode:ParseNode):BrowsePostRequestBody
 Microsoft\Graph\Generated.solutions.backupRestore.browseSessions.item.browse.browsePostRequestBody~~>AdditionalDataHolder; BackedModel; Parsable

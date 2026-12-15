@@ -84,13 +84,14 @@ class CopilotPackageRequestInfo implements AdditionalDataHolder, BackedModel, Pa
             'assignees' => fn(ParseNode $n) => $o->setAssignees($n->getCollectionOfObjectValues([CopilotPackageRequestPrincipal::class, 'createFromDiscriminatorValue'])),
             'identifier' => fn(ParseNode $n) => $o->setIdentifier($n->getStringValue()),
             '@odata.type' => fn(ParseNode $n) => $o->setOdataType($n->getStringValue()),
+            'packageVersion' => fn(ParseNode $n) => $o->setPackageVersion($n->getStringValue()),
             'requestedBy' => fn(ParseNode $n) => $o->setRequestedBy($n->getObjectValue([EmailAddress::class, 'createFromDiscriminatorValue'])),
             'requestedDateTime' => fn(ParseNode $n) => $o->setRequestedDateTime($n->getDateTimeValue()),
         ];
     }
 
     /**
-     * Gets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. No existing Graph operation in this proposal consumes this value.
+     * Gets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. For supported access and hiring requests, the approve action accepts this value as the requestId of the current logical request under the bound title and the required packageVersion; it does not identify an immutable submission.
      * @return string|null
     */
     public function getIdentifier(): ?string {
@@ -111,6 +112,18 @@ class CopilotPackageRequestInfo implements AdditionalDataHolder, BackedModel, Pa
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'odataType'");
+    }
+
+    /**
+     * Gets the packageVersion property value. The stored package version of this individual request. A nonblank source version is copied verbatim, without trimming or selecting a default. Null when the source version is missing, empty, whitespace-only, or otherwise unavailable. Not the package's current or latest version. A null value cannot be used as the required packageVersion for approve.
+     * @return string|null
+    */
+    public function getPackageVersion(): ?string {
+        $val = $this->getBackingStore()->get('packageVersion');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'packageVersion'");
     }
 
     /**
@@ -171,7 +184,7 @@ class CopilotPackageRequestInfo implements AdditionalDataHolder, BackedModel, Pa
     }
 
     /**
-     * Sets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. No existing Graph operation in this proposal consumes this value.
+     * Sets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. For supported access and hiring requests, the approve action accepts this value as the requestId of the current logical request under the bound title and the required packageVersion; it does not identify an immutable submission.
      * @param string|null $value Value to set for the identifier property.
     */
     public function setIdentifier(?string $value): void {
@@ -184,6 +197,14 @@ class CopilotPackageRequestInfo implements AdditionalDataHolder, BackedModel, Pa
     */
     public function setOdataType(?string $value): void {
         $this->getBackingStore()->set('odataType', $value);
+    }
+
+    /**
+     * Sets the packageVersion property value. The stored package version of this individual request. A nonblank source version is copied verbatim, without trimming or selecting a default. Null when the source version is missing, empty, whitespace-only, or otherwise unavailable. Not the package's current or latest version. A null value cannot be used as the required packageVersion for approve.
+     * @param string|null $value Value to set for the packageVersion property.
+    */
+    public function setPackageVersion(?string $value): void {
+        $this->getBackingStore()->set('packageVersion', $value);
     }
 
     /**
